@@ -20,7 +20,7 @@
                     "ItemID": "(O)StardropTea",
                     "IsRecipe": true,
                     "TradeItemId": "(O)858",
-                    "TradeItemAmount": 60,
+                    "TradeItemAmount": 40,
                     "AvailableStock": 1,
                     "AvailableStockLimit": "Player",
                     "ObjectInternalName": "{{ModID}}_StardropTea"
