@@ -1,6 +1,6 @@
 using StardewModdingAPI;
 
-namespace LegendaryWeapons;
+namespace CookableStardropTea;
 
 /// <summary>
 /// Wrapper for <see cref="IMonitor"/> for convenient using.
