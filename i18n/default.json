@@ -1,0 +1,4 @@
+{
+    "config.option.stardroptea.max-friendship": "Maximum friendship boost\nfrom Stardrop tea",
+    "config.option.stardroptea.max-friendship.tooltip": "The maximum possible amount of friendship points gained from gifting Stardrop tea.\nValues lower than 0 are counted as unlimited amount. Non-numeric values will be ignored."
+}

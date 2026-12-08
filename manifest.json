@@ -1,0 +1,9 @@
+{
+    "Name": "Cookable Stardrop Tea Code",
+    "Author": "WhyBother11",
+    "Version": "%ProjectVersion%",
+    "UniqueId": "WhyBother11.CookableStardropTeaCode",
+    "Description": "C# component for stardrop tea tweaks.",
+    "EntryDll": "CookableStardropTea.dll",
+    "MinimumApiVersion": "4.3.0"
+}

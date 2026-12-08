@@ -1,0 +1,10 @@
+{
+    "Name": "Cookable Stardrop Tea",
+    "Author": "WhyBother11",
+    "Version": "%ProjectVersion%",
+    "UniqueId": "WhyBother11.CookableStardropTea",
+    "Description": "CP component to add new recipe for stardrop tea.",
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher"
+    }
+}

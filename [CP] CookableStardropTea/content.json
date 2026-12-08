@@ -1,0 +1,42 @@
+{
+    "Format": "2.8.0",
+    "Changes": [
+        {
+            "LogName": "Add Recipe",
+            "Action": "EditData",
+            "Target": "Data/CookingRecipes",
+            "Entries": {
+                "{{ModID}}_StardropTea": "417 1 74 1 815 5 -6 1//StardropTea/none"
+            }
+        },
+        {
+            "LogName": "Add Recipe To Qi Shop",
+            "Action": "EditData",
+            "Target": "Data/Shops",
+            "TargetField": [ "QiGemShop", "Items" ],
+            "Entries": {
+                "{{ModID}}_StardropTeaRecipe": {
+                    "Id": "{{ModID}}_StardropTeaRecipe",
+                    "ItemID": "(O)StardropTea",
+                    "IsRecipe": true,
+                    "TradeItemId": "(O)858",
+                    "TradeItemAmount": 60,
+                    "AvailableStock": 1,
+                    "AvailableStockLimit": "Player",
+                    "ObjectInternalName": "{{ModID}}_StardropTea"
+                }
+            }
+        },
+        {
+            "LogName": "Make Stardrop Tea Have Cooking Type",
+            "Action": "EditData",
+            "Target": "Data/Objects",
+            "Fields": {
+                "StardropTea": {
+                    "Type": "Cooking",
+                    "Category": -7
+                }
+            }
+        }
+    ]
+}
