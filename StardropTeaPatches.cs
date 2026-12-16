@@ -9,6 +9,11 @@ public class StardropTeaPatches
 {
 
     private const string StardropTeaQualifiedId = "(O)StardropTea";
+
+    private const string Recipe = "WhyBother11.CookableStardropTea_StardropTea";
+    private const string ExpectedByGameRecipe = "Stardrop Tea";
+
+    private static string? _ctorOrigName = null;
     
     [HarmonyPatch(typeof(NPC), nameof(NPC.receiveGift))]
     [HarmonyTranspiler]
@@ -43,6 +48,56 @@ public class StardropTeaPatches
             return instructions;
         }
     }
+
+    [HarmonyPatch(typeof(CraftingRecipe), MethodType.Constructor, typeof(string), typeof(bool))]
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> CraftingRecipe_Ctor_Transpiler(
+        IEnumerable<CodeInstruction> instructions)
+    {
+        try
+        {
+            var matcher = new CodeMatcher(instructions);
+            matcher.Start().Insert(
+                new CodeInstruction(OpCodes.Ldarg_1),
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(StardropTeaPatches), nameof(StoreOriginalName)))
+            );
+            matcher.MatchStartForward(
+                new CodeMatch(OpCodes.Ldloc_0),
+                new CodeMatch(i => i.opcode == OpCodes.Ldc_I4_S && i.MatchByIndex(47)),
+                new CodeMatch(OpCodes.Ldc_I4_0),
+                new CodeMatch(OpCodes.Callvirt, AccessTools.Method(typeof(char), nameof(string.Split),
+                    new [] { typeof(string), typeof(StringSplitOptions) })),
+                new CodeMatch(OpCodes.Stloc_2)
+            );
+            var labels = matcher.Instruction.ExtractLabels();
+            matcher.Insert(
+                new CodeInstruction(OpCodes.Ldarg_0).WithLabels(labels),
+                new CodeInstruction(OpCodes.Ldflda, AccessTools.Field(typeof(CraftingRecipe), nameof(CraftingRecipe.name))),
+                new CodeInstruction(OpCodes.Ldloca, 0),
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(StardropTeaPatches), nameof(FixTorchRecipe)))
+            );
+            return matcher.Instructions();
+        }
+        catch (Exception e)
+        {
+            Log.Error("Failed to inject instructions to fix torch recipe in collections menu.", e);
+            return instructions;
+        }
+    }
+
+    private static void StoreOriginalName(string name)
+    {
+        if (name == ExpectedByGameRecipe) 
+            _ctorOrigName = name;
+    }
+
+    private static void FixTorchRecipe(ref string craftingRecipeNameField, ref string text)
+    {
+        if (_ctorOrigName is null) return;
+        if (craftingRecipeNameField is not "Torch") return;
+        craftingRecipeNameField = Recipe;
+        text = CraftingRecipe.cookingRecipes[Recipe];
+    } 
 
     private static int OverrideFriendshipPoints(int amount, SObject obj, float friendshipChangeMultiplier, float mult)
     {

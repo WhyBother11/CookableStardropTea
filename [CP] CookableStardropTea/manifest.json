@@ -6,5 +6,8 @@
     "Description": "CP component to add new recipe for stardrop tea.",
     "ContentPackFor": {
         "UniqueID": "Pathoschild.ContentPatcher"
-    }
+    },
+    "UpdateKeys": [
+        "Nexus:56649"
+    ]
 }

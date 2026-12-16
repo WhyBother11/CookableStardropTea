@@ -5,5 +5,8 @@
     "UniqueId": "WhyBother11.CookableStardropTeaCode",
     "Description": "C# component for stardrop tea tweaks.",
     "EntryDll": "CookableStardropTea.dll",
-    "MinimumApiVersion": "4.3.0"
+    "MinimumApiVersion": "4.3.0",
+    "UpdateKeys": [
+        "Nexus:56649"
+    ]
 }
